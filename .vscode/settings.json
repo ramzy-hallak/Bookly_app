@@ -1,3 +1,4 @@
 {
-    "dart.flutterHotReloadOnSave": "allIfDirty"
+    "dart.flutterHotReloadOnSave": "allIfDirty",
+    "cmake.sourceDirectory": "D:/flutter projects/booklu_app/bookly_app/linux"
 }

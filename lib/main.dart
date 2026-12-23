@@ -1,3 +1,5 @@
+import 'package:bookly_app/features/home/presentation/viewes/home_view.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -9,10 +11,15 @@ class BooklyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
+    final darkTheme = ThemeData.dark();
+
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData()
-          .copyWith(scaffoldBackgroundColor: const Color(0xFF100B20)),
+      theme: darkTheme.copyWith(
+        scaffoldBackgroundColor: const Color(0xFF100B20),
+        textTheme: GoogleFonts.montserratTextTheme(darkTheme.textTheme),
+      ),
+      home: const HomeView(),
     );
   }
 }
