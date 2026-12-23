@@ -1,4 +1,6 @@
+import 'package:bookly_app/core/utils/app_router.dart';
 import 'package:bookly_app/core/utils/assets.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BookItem extends StatelessWidget {
@@ -6,7 +8,11 @@ class BookItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GestureDetector(
+      onTap: () {
+        context.push(AppRouter.kBookDetailsView);
+      },
+      child: Container(
       height: 150,
       width: 100,
       margin: const EdgeInsets.symmetric(horizontal: 10),
@@ -19,6 +25,7 @@ class BookItem extends StatelessWidget {
         width: 100,
         height: 150,
         fit: BoxFit.fill,
+      ),
       ),
     );
   }
