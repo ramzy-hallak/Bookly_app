@@ -1,4 +1,4 @@
-import 'package:bookly_app/features/home/presentation/viewes/home_view.dart';
+import 'package:bookly_app/core/utils/app_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,13 +13,13 @@ class BooklyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final darkTheme = ThemeData.dark();
 
-    return MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       theme: darkTheme.copyWith(
         scaffoldBackgroundColor: const Color(0xFF100B20),
         textTheme: GoogleFonts.montserratTextTheme(darkTheme.textTheme),
       ),
-      home: const HomeView(),
+      routerConfig: AppRouter.router,
     );
   }
 }
