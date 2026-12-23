@@ -10,9 +10,11 @@ class BooklyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: HomeView(),
+      theme: ThemeData()
+          .copyWith(scaffoldBackgroundColor: const Color(0xFF100B20)),
+      home: const HomeView(),
     );
   }
 }
