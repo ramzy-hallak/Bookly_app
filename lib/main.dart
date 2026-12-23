@@ -1,19 +1,18 @@
-import 'package:bookly_app/features/presentation/viwes/splash_viwes.dart';
+import 'package:bookly_app/features/home/presentation/viewes/home_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  runApp(const BookluApp());
+  runApp(const BooklyApp());
 }
-class BookluApp extends StatelessWidget {
-  const BookluApp({super.key});
+
+class BooklyApp extends StatelessWidget {
+  const BooklyApp({super.key});
 
   @override
- Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context) {
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData()
-      .copyWith(scaffoldBackgroundColor: const Color(0xFF100B20)),
-      home: const SplashView(),
+      home: HomeView(),
     );
   }
 }

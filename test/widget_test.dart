@@ -11,7 +11,7 @@ import 'package:bookly_app/main.dart';
 
 void main() {
   testWidgets('shows the splash screen', (WidgetTester tester) async {
-    await tester.pumpWidget(const BookluApp());
+    await tester.pumpWidget(const BooklyApp());
 
     expect(find.byType(Scaffold), findsOneWidget);
   });
