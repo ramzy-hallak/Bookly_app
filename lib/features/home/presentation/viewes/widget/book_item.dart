@@ -9,6 +9,7 @@ class BookItem extends StatelessWidget {
     return Container(
       height: 150,
       width: 100,
+      margin: const EdgeInsets.symmetric(horizontal: 10),
       decoration: BoxDecoration(
         color: const Color.fromARGB(255, 231, 30, 30),
         borderRadius: BorderRadius.circular(8.0),
