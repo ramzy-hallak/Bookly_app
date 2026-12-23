@@ -61,7 +61,7 @@ flutter:
   fonts:
     - family: GT-Sectra
       fonts:
-        - asset: lib/assets/images/GT-Sectra-Fine-Bold.ttf
+        - asset: assets/fonts/GT-Sectra-Fine-Bold.ttf
           weight: 700
   #   - family: Schyler
   #     fonts:
