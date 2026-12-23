@@ -1,4 +1,5 @@
-import 'package:bookly_app/features/home/presentation/viewes/home_view.dart';
+import 'package:bookly_app/core/utils/app_router.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:bookly_app/core/utils/assets.dart';
 
@@ -32,9 +33,7 @@ class _SplashViewBodyState extends State<SplashViewBody>
   void navigateToHome() {
     Future.delayed(const Duration(seconds: 2), () {
       if (!mounted) return;
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute<void>(builder: (_) => const HomeView()),
-      );
+      context.go(AppRouter.kHomeView);
     });
   }
 
