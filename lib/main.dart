@@ -1,4 +1,3 @@
-import 'package:bookly_app/features/home/presentation/viewes/home_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -10,9 +9,10 @@ class BooklyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      home: HomeView(),
+      theme: ThemeData()
+          .copyWith(scaffoldBackgroundColor: const Color(0xFF100B20)),
     );
   }
 }
