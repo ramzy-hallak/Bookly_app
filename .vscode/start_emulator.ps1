@@ -17,7 +17,7 @@ $avdProcess = Get-CimInstance Win32_Process -Filter "Name='qemu-system-x86_64.ex
     Where-Object { $_.CommandLine -match [regex]::Escape($avdName) }
 
 if ($avdProcess) {
-    $hostGpuProcess = $avdProcess |
+    $swiftshader_indirectGpuProcess = $avdProcess |
         Where-Object { $_.CommandLine -match '(?i)(^|\s)-gpu\s+host(?:\s|$)' }
     if (-not $hostGpuProcess) {
         throw 'This emulator is already running without -gpu host. Close it, then start debugging again.'
@@ -32,7 +32,7 @@ if ($avdProcess) {
     ) | Out-Null
 }
 
-$deadline = (Get-Date).AddMinutes(3)
+$deadline = (Get-Date).AddMinutes(6)
 while ((Get-Date) -lt $deadline) {
     $devices = & $adbPath devices 2>$null
     $deviceEntry = $devices |

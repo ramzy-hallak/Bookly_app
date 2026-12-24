@@ -1,4 +1,6 @@
+import 'package:bookly_app/core/utils/app_router.dart';
 import 'package:bookly_app/core/utils/assets.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CustomAppBar extends StatelessWidget {
@@ -12,7 +14,9 @@ class CustomAppBar extends StatelessWidget {
         children: [
           Image.asset(AssetsData.logo, width: 80, height: 80),
           const Spacer(),
-          IconButton(onPressed: () {}, icon: const Icon(Icons.search)),
+          IconButton(onPressed: () { 
+            GoRouter.of(context).push(AppRouter.ksearchView);
+          }, icon: const Icon(Icons.search)),
         ],
       ),
     );
