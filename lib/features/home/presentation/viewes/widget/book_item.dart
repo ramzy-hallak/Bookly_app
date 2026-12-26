@@ -13,19 +13,19 @@ class BookItem extends StatelessWidget {
         context.push(AppRouter.kBookDetailsView);
       },
       child: Container(
-      height: 150,
-      width: 100,
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      decoration: BoxDecoration(
-        color: const Color.fromARGB(255, 231, 30, 30),
-        borderRadius: BorderRadius.circular(8.0),
-      ),
-      child: Image.asset(
-        AssetsData.book1,
-        width: 100,
         height: 150,
-        fit: BoxFit.fill,
-      ),
+        width: 100,
+        margin: const EdgeInsets.symmetric(horizontal: 10),
+        decoration: BoxDecoration(
+          color: const Color.fromARGB(255, 231, 30, 30),
+          borderRadius: BorderRadius.circular(8.0),
+        ),
+        child: Image.asset(
+          AssetsData.book1,
+          width: 100,
+          height: 150,
+          fit: BoxFit.fill,
+        ),
       ),
     );
   }

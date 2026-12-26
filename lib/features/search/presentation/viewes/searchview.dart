@@ -7,10 +7,7 @@ class Searchview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-body: SafeArea(child: 
-SafeArea(child: SearchViewBody()))
-
-
+      body: SafeArea(child: SafeArea(child: SearchViewBody())),
     );
   }
 }

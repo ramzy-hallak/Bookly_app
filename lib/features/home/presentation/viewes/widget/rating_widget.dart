@@ -2,7 +2,10 @@ import 'package:bookly_app/core/utils/styles.dart';
 import 'package:material_ui/material_ui.dart';
 
 class RatingWidget extends StatelessWidget {
-  const RatingWidget({super.key, this.mainAxisAlignment = MainAxisAlignment.start,});
+  const RatingWidget({
+    super.key,
+    this.mainAxisAlignment = MainAxisAlignment.start,
+  });
   // ignore: strict_top_level_inference, prefer_typing_uninitialized_variables
   final mainAxisAlignment;
   @override

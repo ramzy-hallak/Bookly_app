@@ -14,9 +14,12 @@ class CustomAppBar extends StatelessWidget {
         children: [
           Image.asset(AssetsData.logo, width: 80, height: 80),
           const Spacer(),
-          IconButton(onPressed: () { 
-            GoRouter.of(context).push(AppRouter.ksearchView);
-          }, icon: const Icon(Icons.search)),
+          IconButton(
+            onPressed: () {
+              GoRouter.of(context).push(AppRouter.ksearchView);
+            },
+            icon: const Icon(Icons.search),
+          ),
         ],
       ),
     );

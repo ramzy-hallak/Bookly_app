@@ -2,6 +2,7 @@ import 'package:bookly_app/features/home/presentation/viewes/widget/action_botto
 import 'package:bookly_app/features/home/presentation/viewes/widget/book_item.dart';
 import 'package:bookly_app/features/home/presentation/viewes/widget/custom_book_icon.dart';
 import 'package:bookly_app/features/home/presentation/viewes/widget/rating_widget.dart';
+import 'package:bookly_app/features/search/presentation/viewes/WIDGETS/Search_listview.dart';
 import 'package:bookly_app/features/search/presentation/viewes/WIDGETS/custom_search_feild.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,15 +14,27 @@ class SearchViewBody extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 30),
       child: Column(
-        children: const [
-          SizedBox(height: 20),
-          CustomSearchFeildText(),
-          Expanded(child: CustomSearchListView()),
+        children: [
+          const SizedBox(height: 20),
+          const CustomSearchFeildText(),
+          const SizedBox(height: 20),
+          Expanded(
+            child: ListView.builder(
+              itemCount: 10,
+              itemBuilder: (context, index) {
+                return const Padding(
+                  padding: EdgeInsets.only(bottom: 20),
+                  child: SearchResultItem(),
+                );
+              },
+            ),
+          ),
         ],
       ),
     );
   }
 }
+
 class CustomSearchListView extends StatelessWidget {
   const CustomSearchListView({super.key});
 

@@ -5,7 +5,8 @@ class CustomButton extends StatelessWidget {
     super.key,
     required this.backgroundcolor,
     required this.textcolor,
-     this.borderRadius, required this.text,
+    this.borderRadius,
+    required this.text,
   });
   final String text;
   final Color backgroundcolor;
@@ -18,7 +19,9 @@ class CustomButton extends StatelessWidget {
       onPressed: () {},
       style: TextButton.styleFrom(
         backgroundColor: backgroundcolor,
-        shape: RoundedRectangleBorder(borderRadius:borderRadius?? BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(
+          borderRadius: borderRadius ?? BorderRadius.circular(16),
+        ),
       ),
       child: Text(
         text,

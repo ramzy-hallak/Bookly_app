@@ -2,6 +2,7 @@ import 'package:bookly_app/features/home/presentation/viewes/widget/action_botto
 import 'package:bookly_app/features/home/presentation/viewes/widget/book_item.dart';
 import 'package:bookly_app/features/home/presentation/viewes/widget/custom_book_icon.dart';
 import 'package:bookly_app/features/home/presentation/viewes/widget/rating_widget.dart';
+import 'package:bookly_app/features/search/presentation/viewes/WIDGETS/search_view_body.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BookDetailsViewBody extends StatelessWidget {
@@ -42,7 +43,8 @@ class BookDetailsViewBody extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
-            
+              const SimlerBooklistView(),
+              const SizedBox(height: 20),
             ],
           ),
         ),
