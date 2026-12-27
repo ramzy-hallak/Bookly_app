@@ -1,6 +1,9 @@
+import 'dart:developer';
+
 import 'package:bookly_app/core/utils/api.dart';
 import 'package:bookly_app/features/home/data/models/book_models/book_models.dart';
 import 'package:bookly_app/features/home/domin/entity/book_enyity.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 abstract class HomeDataSourceRemote {
   Future<List<BookEntity>> fetchFeatureBooks({int pageNumber = 0});
@@ -17,18 +20,22 @@ class HomeDataSourceRemoteImpl extends HomeDataSourceRemote {
   Future<List<BookEntity>> fetchFeatureBooks({int pageNumber = 0}) async {
     var data = await apiService.get(
       endpoint:
-          'volumes?Filtering=free-ebooks&q=programming&startIndex=${pageNumber * 10}',
+          'volumes?Filtering=free-ebooks&q=programming&startIndex=${pageNumber * 10}&key=AIzaSyACHmGgFO315ZndI1yxut-WQEdur-cCNpw',
     );
+    log("_____________________ $data");
     List<BookEntity> books = getBooksList(data);
+    saveBooksData(books, 'featured_box');
     return books;
   }
 
   @override
   Future<List<BookEntity>> fetchnewesFeatureBooks() async {
     var data = await apiService.get(
-      endpoint: 'volumes?Filtering=free-ebooks&Sorting=newest&q=programming',
+      endpoint: 'volumes?Filtering=free-ebooks&Sorting=newest&q=programming&key=AIzaSyACHmGgFO315ZndI1yxut-WQEdur-cCNpw',
     );
+    log("_____________________ $data");
     List<BookEntity> books = getBooksList(data);
+    saveBooksData(books, 'newest_box');
     return books;
   }
 
@@ -38,5 +45,10 @@ class HomeDataSourceRemoteImpl extends HomeDataSourceRemote {
       books.add(BookModels.fromJson(bookMap));
     }
     return books;
+  }
+
+  void saveBooksData(List<BookEntity> books, String boxName) {
+    var box = Hive.box<BookEntity>(boxName);
+    box.addAll(books);
   }
 }

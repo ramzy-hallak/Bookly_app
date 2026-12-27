@@ -14,6 +14,7 @@ class BookModels extends BookEntity{
   SaleInfo? saleInfo;
   AccessInfo? accessInfo;
   SearchInfo? searchInfo;
+  
 
   BookModels({
     this.kind,
@@ -50,6 +51,7 @@ class BookModels extends BookEntity{
     searchInfo: json['searchInfo'] == null
         ? null
         : SearchInfo.fromJson(json['searchInfo'] as Map<String, dynamic>),
+    
   );
 
   Map<String, dynamic> toJson() => {

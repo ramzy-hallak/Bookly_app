@@ -49,7 +49,7 @@ class CustomSearchListView extends StatelessWidget {
               const CustomBook(),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 106),
-                child: const BookItem(),
+                child: const BookItem(image: ''),
               ),
               Text(
                 "The Jungle Book",
@@ -94,7 +94,7 @@ class SimlerBooklistView extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         itemExtent: 100,
         itemBuilder: (context, index) {
-          return const BookItem();
+          return const BookItem(image: '');
         },
       ),
     );

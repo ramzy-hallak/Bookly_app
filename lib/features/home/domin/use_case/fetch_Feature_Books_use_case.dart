@@ -10,8 +10,8 @@ class fetchFeatureBooksusecase {
 
   fetchFeatureBooksusecase(this.homeRepo);
 
-  Future<Either<Failuers, List<BookEntity>>> call() {
-    return homeRepo.fetchFeatureBooks();
+  Future<Either<Failuers, List<BookEntity>>> call(int pageNumber) {
+    return homeRepo.fetchFeatureBooks(pageNumber: pageNumber);
   }
 }
 

@@ -3,14 +3,14 @@ import 'industry_identifier.dart';
 
 class VolumeInfo {
   String? title;
-  List<String>? authors;
+  List<dynamic>? authors;
   String? publisher;
   String? publishedDate;
   String? description;
   List<IndustryIdentifier>? industryIdentifiers;
   int? pageCount;
   String? printType;
-  List<String>? categories;
+  List<dynamic>? categories;
   String? maturityRating;
   ImageLinks? imageLinks;
   String? language;
@@ -36,7 +36,7 @@ class VolumeInfo {
 
   factory VolumeInfo.fromJson(Map<String, dynamic> json) => VolumeInfo(
     title: json['title'] as String?,
-    authors: json['authors'] as List<String>?,
+    authors: json['authors'] as List<dynamic>?,
     publisher: json['publisher'] as String?,
     publishedDate: json['publishedDate'] as String?,
     description: json['description'] as String?,
@@ -45,7 +45,7 @@ class VolumeInfo {
         .toList(),
     pageCount: json['pageCount'] as int?,
     printType: json['printType'] as String?,
-    categories: json['categories'] as List<String>?,
+    categories: json['categories'] as List<dynamic>?,
     maturityRating: json['maturityRating'] as String?,
     imageLinks: json['imageLinks'] == null
         ? null

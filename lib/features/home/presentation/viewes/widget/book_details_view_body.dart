@@ -19,7 +19,7 @@ class BookDetailsViewBody extends StatelessWidget {
               const CustomBook(),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 106),
-                child: const BookItem(),
+                child: const BookItem(image: ''),
               ),
               Text(
                 "The Jungle Book",

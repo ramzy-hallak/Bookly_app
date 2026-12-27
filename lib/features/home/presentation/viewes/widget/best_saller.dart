@@ -14,7 +14,7 @@ class BestSellerListView extends StatelessWidget {
         padding: EdgeInsets.zero,
         itemCount: 1,
         itemBuilder: (context, index) {
-          return const BookItem();
+          return const BookItem(image: 'assets/images/test_image.png');
         },
       ),
     );
