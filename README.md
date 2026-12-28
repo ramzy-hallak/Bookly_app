@@ -33,7 +33,8 @@ A Flutter book store app built with Clean Architecture. Bookly fetches real book
 
 ## Screenshots
 
-<img width="1008" height="2128" alt="image" src="https://github.com/user-attachments/assets/a8fdeee9-0d11-4511-9a8b-66997aa675d4" />
+<img width="1152" height="2048" alt="image" src="https://github.com/user-attachments/assets/52afe86b-029b-4db4-ba7c-15763e5fb73a" />
+
 <img width="1008" height="2128" alt="image" src="https://github.com/user-attachments/assets/f9579058-c243-40d5-82ea-4b0c76f214a9" />
 
 ## Getting Started
