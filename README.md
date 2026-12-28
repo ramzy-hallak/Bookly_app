@@ -34,8 +34,8 @@ A Flutter book store app built with Clean Architecture. Bookly fetches real book
 
 Illustrative UI mockups:
 
-![Home screen](screenshots/home.png)
-![Book details](screenshots/details.png)
+![Home screen](screenshots/home.jpg)
+![Book details](screenshots/details.jpg)
 
 ## Getting Started
 
