@@ -4,6 +4,7 @@ A Flutter book store app built with Clean Architecture. Bookly fetches real book
 
 ## Features
 
+
 - Featured books horizontal list with infinite pagination (loads more at 70% scroll)
 - Newest books vertical list, sorted by publication date
 - Book details screen with rating, price and similar books
@@ -32,10 +33,7 @@ A Flutter book store app built with Clean Architecture. Bookly fetches real book
 
 ## Screenshots
 
-Illustrative UI mockups:
-
-![Home screen](screenshots/home.jpg)
-![Book details](screenshots/details.jpg)
+Illustrative UI mockups:<img width="1225" height="1000" alt="image" src="https://github.com/user-attachments/assets/d535c286-de2e-4832-a771-26a27dae45d8" />
 
 ## Getting Started
 
