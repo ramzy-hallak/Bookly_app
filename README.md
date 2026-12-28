@@ -1,17 +1,47 @@
-# bookly_app
+# Bookly
 
-A new Flutter project.
+A Flutter book store app built with Clean Architecture. Bookly fetches real books from the Google Books API, caches them locally with Hive for instant offline display, and presents them in a dark, polished UI.
+
+## Features
+
+- Featured books horizontal list with infinite pagination (loads more at 70% scroll)
+- Newest books vertical list, sorted by publication date
+- Book details screen with rating, price and similar books
+- Search screen
+- Shimmer loading placeholders
+- Offline caching with Hive (featured and newest boxes)
+- Cached network images with placeholder and error states
+
+## Tech Stack
+
+- Flutter / Dart
+- Clean Architecture (data / domain / presentation, feature-first)
+- Cubit (flutter_bloc) for state management
+- Dio for REST API calls (Google Books API)
+- dartz Either / Failure for error handling
+- Hive for local caching
+- GetIt for dependency injection
+- go_router for navigation
+- Google Fonts
+
+## Architecture
+
+- **Domain**: BookEntity, abstract HomeRepo contract, and use cases (one operation per file)
+- **Data**: BookModels (JSON to Entity), remote data source (Google Books API), local data source (Hive), and HomeReposImpl which reads local first and falls back to remote
+- **Presentation**: Cubits emit Loading / Success / Failure states, BlocBuilders render the UI
+
+## Screenshots
+
+Illustrative UI mockups:
+
+![Home screen](screenshots/home.png)
+![Book details](screenshots/details.png)
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+```bash
+flutter pub get
+flutter run --dart-define=BOOKS_API_KEY=your_key_here
+```
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Get a free key from Google Cloud Console with the Books API enabled. Never commit your API key to the repository.
