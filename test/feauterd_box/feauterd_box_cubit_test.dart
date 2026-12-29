@@ -7,14 +7,15 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class FakeHomeRepo extends HomeRepo {
-  FakeHomeRepo(this.result);
+  FakeHomeRepo(this.result, {this.pageResults});
 
   final Either<Failuers, List<BookEntity>> result;
+  final Map<int, Either<Failuers, List<BookEntity>>>? pageResults;
 
   @override
   Future<Either<Failuers, List<BookEntity>>> fetchFeatureBooks({
     int pageNumber = 0,
-  }) async => result;
+  }) async => pageResults?[pageNumber] ?? result;
 
   @override
   Future<Either<Failuers, List<BookEntity>>> fetchnewesFeatureBooks() async =>
@@ -71,6 +72,41 @@ void main() {
       (states[1] as FeauterdBoxFailuers).errMassage,
       'No internet connection',
     );
+
+    await sub.cancel();
+    await cubit.close();
+  });
+
+  test('pagination appends page 1 books to page 0', () async {
+    final page1 = [
+      BookEntity(
+        bookid: '2',
+        image: null,
+        title: 'Second Book',
+        authorname: 'Author',
+        price: 12,
+        rating: 4.0,
+      ),
+    ];
+    final cubit = FeauterdBoxCubit(
+      fetchFeatureBooksusecase(
+        FakeHomeRepo(
+          Right(books),
+          pageResults: {0: Right(books), 1: Right(page1)},
+        ),
+      ),
+    );
+    final states = <FeauterdBoxState>[];
+    final sub = cubit.stream.listen(states.add);
+
+    await cubit.fetchFeaturedBooks(pageNumber: 0);
+    await cubit.fetchFeaturedBooks(pageNumber: 1);
+    await Future<void>.delayed(Duration.zero);
+
+    final last = states.last as FeauterdBoxFSuccess;
+    expect(last.books, hasLength(2));
+    expect(last.books.first.title, 'Test Book');
+    expect(last.books.last.title, 'Second Book');
 
     await sub.cancel();
     await cubit.close();
