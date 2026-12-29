@@ -6,6 +6,7 @@ import 'package:bookly_app/features/home/domin/entity/book_enyity.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 const String _booksApiKey = String.fromEnvironment('BOOKS_API_KEY');
+const String _keyParam = _booksApiKey.isEmpty ? '' : '&key=$_booksApiKey';
 
 abstract class HomeDataSourceRemote {
   Future<List<BookEntity>> fetchFeatureBooks({int pageNumber = 0});
@@ -22,7 +23,7 @@ class HomeDataSourceRemoteImpl extends HomeDataSourceRemote {
   Future<List<BookEntity>> fetchFeatureBooks({int pageNumber = 0}) async {
     var data = await apiService.get(
       endpoint:
-          'volumes?Filtering=free-ebooks&q=programming&startIndex=${pageNumber * 10}&key=$_booksApiKey',
+          'volumes?Filtering=free-ebooks&q=programming&startIndex=${pageNumber * 10}$_keyParam',
     );
     log("_____________________ $data");
     List<BookEntity> books = getBooksList(data);
@@ -33,7 +34,7 @@ class HomeDataSourceRemoteImpl extends HomeDataSourceRemote {
   @override
   Future<List<BookEntity>> fetchnewesFeatureBooks() async {
     var data = await apiService.get(
-      endpoint: 'volumes?Filtering=free-ebooks&Sorting=newest&q=programming&key=$_booksApiKey',
+      endpoint: 'volumes?Filtering=free-ebooks&Sorting=newest&q=programming$_keyParam',
     );
     log("_____________________ $data");
     List<BookEntity> books = getBooksList(data);
