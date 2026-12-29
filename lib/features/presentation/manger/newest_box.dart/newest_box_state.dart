@@ -1,5 +1,5 @@
 part of 'newest_box_cubit.dart';
-
+//الحال مابتتغير 
 @immutable
 sealed class NewestBoxState {}
 
